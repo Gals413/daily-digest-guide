@@ -13,7 +13,7 @@
  * 9. Re-deploy the script after making changes
  */
 
-const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID_HERE'; // Replace with your Google Sheet ID
+const SPREADSHEET_ID = '1Bx_gnFH4iCP5x2tQE_8irPPkghAS3kJRYlmAOaO9QLA';
 const SHEET_NAME = 'Leads';
 const YOUR_EMAIL = 'gals@equitybee.com'; // For notification
 
