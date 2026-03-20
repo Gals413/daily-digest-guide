@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Digest Setup Guide - Gal Steinman</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0a0b0f; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.7; }
+.container { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; }
+.hero { text-align: center; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #1e293b; }
+.hero h1 { font-size: 36px; font-weight: 800; color: #f1f5f9; letter-spacing: -1px; margin-bottom: 8px; }
+.hero h1 span { color: #a78bfa; }
+.hero p { color: #64748b; font-size: 16px; }
+.hero .badge { display: inline-block; background: #1e1b4b; color: #a78bfa; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 20px; margin-top: 12px; }
+.step-section { margin-bottom: 40px; }
+.step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.step-num { width: 40px; height: 40px; background: #6366f1; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; flex-shrink: 0; }
+.step-title { font-size: 22px; font-weight: 700; color: #f1f5f9; }
+.step-time { font-size: 12px; color: #64748b; background: #1e293b; padding: 2px 10px; border-radius: 10px; margin-left: auto; }
+.step-body { padding-left: 54px; }
+.step-body p { margin-bottom: 12px; color: #cbd5e1; }
+.step-body ul { margin-bottom: 12px; padding-left: 20px; }
+.step-body li { margin-bottom: 6px; color: #94a3b8; }
+.code-block { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 16px 20px; font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace; font-size: 14px; color: #22d3ee; margin: 12px 0; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+.code-block .comment { color: #4b5563; }
+.code-block .cmd { color: #f1f5f9; }
+.code-block .highlight { color: #fbbf24; }
+.note { background: #1e1b4b; border: 1px solid #4338ca; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.note-label { font-size: 11px; font-weight: 700; color: #a78bfa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.note p { color: #c4b5fd; font-size: 14px; }
+.warning { background: #1c1007; border: 1px solid #92400e; border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.warning-label { font-size: 11px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.warning p { color: #fde68a; font-size: 14px; }
+.prereq { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 20px 24px; margin-bottom: 32px; }
+.prereq h3 { color: #22d3ee; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.prereq-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.prereq-check { color: #4ade80; font-size: 16px; }
+.prereq-text { color: #94a3b8; font-size: 14px; }
+.prereq-text a { color: #818cf8; text-decoration: none; }
+.divider { border: none; border-top: 1px solid #1e293b; margin: 40px 0; }
+.result-preview { background: #0f172a; border: 1px solid #1e3a5f; border-radius: 10px; padding: 24px; margin: 20px 0; }
+.result-preview h4 { color: #22d3ee; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.result-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.result-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.result-dot.g { background: #22c55e; }
+.result-dot.b { background: #3b82f6; }
+.result-dot.a { background: #f59e0b; }
+.result-dot.p { background: #a78bfa; }
+.result-text { color: #94a3b8; font-size: 14px; }
+.extend-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border: 1px solid #4338ca; border-radius: 12px; padding: 28px; margin: 32px 0; }
+.extend-section h3 { color: #a78bfa; font-size: 20px; margin-bottom: 12px; }
+.extend-section p { color: #c4b5fd; margin-bottom: 10px; }
+.extend-example { background: #0a0b0f; border: 1px solid #312e81; border-radius: 8px; padding: 16px; margin-top: 16px; }
+.extend-example p { color: #e2e8f0; font-size: 14px; margin-bottom: 4px; }
+.extend-example .label { color: #fbbf24; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; }
+.footer { text-align: center; padding-top: 40px; border-top: 1px solid #1e293b; margin-top: 40px; }
+.footer p { color: #475569; font-size: 13px; }
+.footer .name { color: #6366f1; font-weight: 600; font-size: 14px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+  <h1>/daily-digest <span>Setup Guide</span></h1>
+  <p>From zero to automated morning briefing in under 15 minutes</p>
+  <div class="badge">No code required</div>
+</div>
+
+<div class="prereq">
+  <h3>Prerequisites</h3>
+  <div class="prereq-item"><span class="prereq-check">1.</span><span class="prereq-text">macOS (Apple Silicon or Intel)</span></div>
+  <div class="prereq-item"><span class="prereq-check">2.</span><span class="prereq-text">Claude Code installed (claude.ai/download)</span></div>
+  <div class="prereq-item"><span class="prereq-check">3.</span><span class="prereq-text">Gmail account (work or personal)</span></div>
+  <div class="prereq-item"><span class="prereq-check">4.</span><span class="prereq-text">Google Calendar access</span></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-title">Install Claude Code</div>
+    <div class="step-time">~3 min</div>
+  </div>
+  <div class="step-body">
+    <p>If you don't have Claude Code yet, install it from the terminal:</p>
+    <div class="code-block"><span class="comment"># Install Claude Code</span>
+<span class="cmd">npm install -g @anthropic-ai/claude-code</span>
+
+<span class="comment"># Verify it works</span>
+<span class="cmd">claude --version</span></div>
+    <p>Then authenticate with your Anthropic account:</p>
+    <div class="code-block"><span class="cmd">claude</span>
+<span class="comment"># Follow the prompts to log in</span></div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-title">Connect Your Data Sources</div>
+    <div class="step-time">~5 min</div>
+  </div>
+  <div class="step-body">
+    <p>Claude Code connects to your tools through MCP (Model Context Protocol) - think of it as USB-C for AI. Each data source you connect becomes available to every skill you build.</p>
+
+    <div class="note">
+      <div class="note-label">What is MCP?</div>
+      <p>MCP lets Claude Code connect to external services without writing any code. You configure it once, and Claude can read your emails, check your calendar, pull Slack messages, read docs - whatever you connect.</p>
+    </div>
+
+    <p><strong style="color: #f1f5f9;">My setup uses 4 sources:</strong></p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0;">
+      <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px 14px;">
+        <div style="font-size: 11px; font-weight: 700; color: #22d3ee; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Gmail</div>
+        <div style="font-size: 13px; color: #94a3b8;">Unreplied emails, sent-no-reply tracking, delegation scanning, draft creation</div>
+      </div>
+      <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px 14px;">
+        <div style="font-size: 11px; font-weight: 700; color: #22d3ee; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Google Calendar</div>
+        <div style="font-size: 13px; color: #94a3b8;">Today's meetings, cross-referenced with email senders</div>
+      </div>
+      <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px 14px;">
+        <div style="font-size: 11px; font-weight: 700; color: #22d3ee; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Apple Notes</div>
+        <div style="font-size: 13px; color: #94a3b8;">Today's task list, pulled into the digest</div>
+      </div>
+      <div style="background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px 14px;">
+        <div style="font-size: 11px; font-weight: 700; color: #22d3ee; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Slack</div>
+        <div style="font-size: 13px; color: #94a3b8;">Channel highlights, unread DMs</div>
+      </div>
+    </div>
+
+    <p><strong style="color: #a78bfa;">You can also connect:</strong></p>
+    <div style="margin: 10px 0 16px 0; color: #94a3b8; font-size: 14px; line-height: 1.8;">
+      Google Drive (pull from specific docs - meeting notes, weekly reports)<br>
+      Notion (databases, pages, project boards)<br>
+      GitHub (open PRs, issues)<br>
+      Jira, Linear, Asana (task trackers)<br>
+      Any tool with an MCP server - the list keeps growing
+    </div>
+
+    <p>Start with Gmail + Calendar. Add more sources as you need them - each one is just another MCP connection, no code required.</p>
+
+    <div class="warning">
+      <div class="warning-label">Privacy note</div>
+      <p>Claude only reads your data when you run the digest. It does not monitor anything continuously. Your data stays between you and Claude.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-num">3</div>
+    <div class="step-title">Create the Daily Digest Skill</div>
+    <div class="step-time">~3 min</div>
+  </div>
+  <div class="step-body">
+    <p>A "skill" in Claude Code is just a text file that tells Claude what to do. Create a folder and a file:</p>
+    <div class="code-block"><span class="cmd">mkdir -p ~/.claude/skills/daily-digest</span></div>
+
+    <p>Then create a file called <code style="color: #22d3ee;">daily-digest.md</code> in that folder. This is where you describe - in plain English - what your digest should do.</p>
+
+    <p>Here's the structure I use:</p>
+
+    <div class="code-block"><span class="comment"># My daily-digest.md (simplified version)</span>
+
+<span class="highlight">TASK: Generate a Daily Email Digest.</span>
+
+<span class="cmd">STEP 1: Get today's calendar events.</span>
+<span class="cmd">STEP 2: Search Gmail for unreplied emails (last 2 days).</span>
+<span class="cmd">STEP 3: Filter out newsletters and automated emails.</span>
+<span class="cmd">STEP 4: For each unreplied email, read the full thread and summarize.</span>
+<span class="cmd">STEP 5: Draft a reply for each one and create Gmail drafts.</span>
+<span class="cmd">STEP 6: Prioritize by sender importance and deadline.</span>
+<span class="cmd">STEP 7: Check for sent emails with no response (2+ days).</span>
+<span class="cmd">STEP 8: Add an inspiration quote.</span>
+<span class="cmd">STEP 9: Compose as HTML email and send to my inbox.</span></div>
+
+    <div class="note">
+      <div class="note-label">This is the key insight</div>
+      <p>These instructions are plain English. No code. No syntax. You describe what you want, and Claude builds the logic. You can add, remove, or modify any step by editing this text file.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-num">4</div>
+    <div class="step-title">Test It</div>
+    <div class="step-time">~2 min</div>
+  </div>
+  <div class="step-body">
+    <p>Open Claude Code and type:</p>
+    <div class="code-block"><span class="cmd">/daily-digest</span></div>
+    <p>Watch it run. It will scan your inbox, read threads, draft replies, and send you a digest email. The first run takes 3-5 minutes.</p>
+    <p>Check your inbox - you should see the digest with prioritized emails and draft links.</p>
+  </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step-section">
+  <div class="step-header">
+    <div class="step-num">5</div>
+    <div class="step-title">Automate It (Optional)</div>
+    <div class="step-time">~2 min</div>
+  </div>
+  <div class="step-body">
+    <p>To make it run automatically every morning, you create a macOS scheduled task (launchd). This runs Claude Code headless - no terminal window needed.</p>
+    <p>Set it for 06:30 (or whenever you want). By the time you open your laptop, the digest is waiting in your inbox.</p>
+
+    <div class="note">
+      <div class="note-label">Pro tip</div>
+      <p>Start by running it manually for a week. Tweak the instructions until the output matches what you want. Then automate.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- WHAT YOU GET -->
+<div class="result-preview">
+  <h4>What lands in your inbox every morning</h4>
+  <div class="result-item"><div class="result-dot g"></div><div class="result-text">Prioritized unreplied emails with aging badges (Today, 1d, 2d, 5d+)</div></div>
+  <div class="result-item"><div class="result-dot g"></div><div class="result-text">AI-drafted replies saved as Gmail drafts - one click to send</div></div>
+  <div class="result-item"><div class="result-dot b"></div><div class="result-text">Today's calendar cross-referenced with email senders</div></div>
+  <div class="result-item"><div class="result-dot a"></div><div class="result-text">Sent-no-reply tracker: emails you sent that got no response (2+ days)</div></div>
+  <div class="result-item"><div class="result-dot p"></div><div class="result-text">Delegated tasks with overdue flags</div></div>
+  <div class="result-item"><div class="result-dot g"></div><div class="result-text">Inspiration quote to start your day</div></div>
+  <div class="result-item"><div class="result-dot b"></div><div class="result-text">Weekly summary with response rate (Thursdays)</div></div>
+</div>
+
+<!-- EXTEND IT -->
+<div class="extend-section">
+  <h3>The real power: extend it yourself</h3>
+  <p>Want to add a feature? Open the daily-digest.md file and add a step in plain English. That's it.</p>
+  <p>No code. No developer. No ticket. Just describe what you want.</p>
+
+  <div class="extend-example">
+    <div class="label">Example: I added delegation tracking</div>
+    <p>"STEP 7B: Scan my sent emails for tasks I delegated. Look for phrases like 'please handle', 'can you', 'please follow up'. Track who I delegated to, when, and flag items that are overdue."</p>
+    <p style="color: #4ade80; font-size: 13px; margin-top: 8px;">Next morning, it was part of the digest.</p>
+  </div>
+
+  <div class="extend-example" style="margin-top: 12px;">
+    <div class="label">More ideas you can add</div>
+    <p style="color: #94a3b8;">- Slack channel summary</p>
+    <p style="color: #94a3b8;">- Project deadline warnings</p>
+    <p style="color: #94a3b8;">- Expense report reminders</p>
+    <p style="color: #94a3b8;">- Client follow-up tracker</p>
+    <p style="color: #94a3b8;">- Morning weather + commute time</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="footer">
+  <p>Built by a CPA who types English, not Python.</p>
+  <div class="name">Gal Steinman</div>
+</div>
+
+</div>
+</body>
+</html>

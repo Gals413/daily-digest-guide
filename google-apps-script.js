@@ -13,7 +13,7 @@
  * 9. Re-deploy the script after making changes
  */
 
-const SPREADSHEET_ID = '1Bx_gnFH4iCP5x2tQE_8irPPkghAS3kJRYlmAOaO9QLA';
+const SPREADSHEET_ID = '1zdQ5Bp0wq784sS62JwkNJjSG-DgUqyO5gxRiaTrbLRU';
 const SHEET_NAME = 'Leads';
 const YOUR_EMAIL = 'gals@equitybee.com'; // For notification
 
@@ -107,9 +107,9 @@ function sendGuideEmail(name, email) {
         </p>
 
         <div style="text-align: center; margin: 32px 0;">
-          <a href="https://gals413.github.io/daily-digest-guide/"
+          <a href="https://gals413.github.io/daily-digest-guide/guide.html"
              style="background: #6366f1; color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; display: inline-block;">
-            Open the Full Guide
+            Open the Full Setup Guide
           </a>
         </div>
 
@@ -133,7 +133,7 @@ function sendGuideEmail(name, email) {
 
   GmailApp.sendEmail(email, subject,
     // Plain text fallback
-    `Hi ${firstName},\n\nHere's your daily digest setup guide: https://gals413.github.io/daily-digest-guide/\n\n5 steps, 15 minutes, zero code.\n\nIf you get stuck, reply to this email.\n\n- Gal`,
+    `Hi ${firstName},\n\nHere's your daily digest setup guide: https://gals413.github.io/daily-digest-guide/guide.html\n\n5 steps, 15 minutes, zero code.\n\nIf you get stuck, reply to this email.\n\n- Gal`,
     {
       htmlBody: htmlBody,
       name: 'Gal Steinman',
