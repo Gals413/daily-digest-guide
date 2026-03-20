@@ -229,14 +229,19 @@ a { color: #818cf8; text-decoration: none; }
     <p>Step-by-step walkthrough to build this on your computer. Takes 15 minutes. Zero code.</p>
     <form id="leadForm" onsubmit="submitForm(event)">
       <div class="form-row">
-        <input type="text" name="name" class="form-input" placeholder="Your name" required>
+        <input type="text" name="name" class="form-input" placeholder="Your name" required maxlength="100" autocomplete="name">
       </div>
       <div class="form-row">
-        <input type="email" name="email" class="form-input" placeholder="Your work email" required>
+        <input type="email" name="email" class="form-input" placeholder="Your work email" required maxlength="254" autocomplete="email">
         <button type="submit" class="form-btn" id="submitBtn">Send me the guide</button>
       </div>
+      <!-- Honeypot: invisible to humans, bots fill it automatically -->
+      <input type="text" name="website" style="position:absolute;left:-9999px;opacity:0;height:0;" tabindex="-1" autocomplete="off">
       <p class="form-note">No spam. Just the guide. Unsubscribe anytime.</p>
     </form>
+    <div id="formError" style="display:none; background:#1c1017; border:1px solid #7f1d1d; border-radius:10px; padding:16px; margin-top:12px;">
+      <p style="color:#fca5a5; font-size:14px;" id="errorMsg"></p>
+    </div>
     <div class="form-success" id="formSuccess">
       <h4>Check your inbox</h4>
       <p>The setup guide is on its way. If you don't see it in 2 minutes, check your spam folder.</p>
@@ -252,23 +257,86 @@ a { color: #818cf8; text-decoration: none; }
 </footer>
 
 <script>
-// Google Sheets Web App URL - replace with your deployed URL
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyXDqO2AQq2GmAwWMnAzXaSxoN8jWaARLxK8TNI9xeViR1ngsmr8OWwGSRQCmH_3zveTQ/exec';
+
+// SECURITY: Track submissions to prevent abuse
+const STORAGE_KEY = 'digest_submitted';
+const RATE_KEY = 'digest_last_submit';
+
+function showError(msg) {
+  const el = document.getElementById('formError');
+  document.getElementById('errorMsg').textContent = msg;
+  el.style.display = 'block';
+}
+
+function sanitize(str) {
+  return str.replace(/[<>&"'\/\\]/g, '').trim().substring(0, 254);
+}
+
+function isValidEmail(email) {
+  const re = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+  if (!re.test(email)) return false;
+  // Block disposable email domains
+  const blocked = ['mailinator.com','tempmail.com','guerrillamail.com','throwaway.email',
+    'yopmail.com','sharklasers.com','trashmail.com','10minutemail.com','temp-mail.org',
+    'fakeinbox.com','maildrop.cc','dispostable.com','getnada.com'];
+  const domain = email.split('@')[1].toLowerCase();
+  return !blocked.includes(domain);
+}
 
 async function submitForm(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
   const form = document.getElementById('leadForm');
   const success = document.getElementById('formSuccess');
+  const errorEl = document.getElementById('formError');
+  errorEl.style.display = 'none';
 
-  const name = form.querySelector('input[name="name"]').value;
-  const email = form.querySelector('input[name="email"]').value;
+  // SECURITY 1: Honeypot - if filled, it's a bot
+  const honeypot = form.querySelector('input[name="website"]');
+  if (honeypot && honeypot.value) {
+    form.style.display = 'none';
+    success.style.display = 'block';
+    return; // Silently ignore bots
+  }
+
+  // SECURITY 2: Already submitted from this browser
+  if (localStorage.getItem(STORAGE_KEY)) {
+    showError('You have already requested the guide. Check your inbox (and spam folder).');
+    return;
+  }
+
+  // SECURITY 3: Rate limiting - max 1 submission per 60 seconds
+  const lastSubmit = parseInt(localStorage.getItem(RATE_KEY) || '0');
+  if (Date.now() - lastSubmit < 60000) {
+    showError('Please wait a moment before trying again.');
+    return;
+  }
+
+  const rawName = form.querySelector('input[name="name"]').value;
+  const rawEmail = form.querySelector('input[name="email"]').value;
+
+  // SECURITY 4: Input sanitization
+  const name = sanitize(rawName);
+  const email = sanitize(rawEmail).toLowerCase();
+
+  // SECURITY 5: Name validation
+  if (name.length < 2 || name.length > 100) {
+    showError('Please enter a valid name.');
+    return;
+  }
+
+  // SECURITY 6: Email validation + disposable email blocking
+  if (!isValidEmail(email)) {
+    showError('Please enter a valid work or personal email address.');
+    return;
+  }
 
   btn.textContent = 'Sending...';
   btn.disabled = true;
+  localStorage.setItem(RATE_KEY, Date.now().toString());
 
   try {
-    // Send to Google Sheets
     await fetch(GOOGLE_SHEET_URL, {
       method: 'POST',
       mode: 'no-cors',
@@ -281,12 +349,14 @@ async function submitForm(e) {
       })
     });
 
-    // Show success
+    // Mark as submitted in this browser
+    localStorage.setItem(STORAGE_KEY, 'true');
     form.style.display = 'none';
     success.style.display = 'block';
   } catch (err) {
     btn.textContent = 'Try again';
     btn.disabled = false;
+    showError('Something went wrong. Please try again.');
   }
 }
 </script>
